@@ -1,11 +1,12 @@
 # RAPPORT DevSecOps · NexaNotes
 
-Nom(s) :
-Dépôt GitHub :
+Nom(s) : FAKHIR Sami
+Dépôt GitHub : https://github.com/sami2ff/nexanotes.git
 
 ## Jour 1 · Pipeline CI, SAST et secrets
-- Lien de la première exécution verte :
-- Capture de la protection de branche :
+- Lien de la première exécution verte : https://github.com/sami2ff/nexanotes/actions/runs/47844426198
+durée: 32s
+- Capture de la protection de branche : ![Protection de la branche main](docs/protection-main.png)
 - Findings Semgrep (règle, fichier:ligne, décision, justification) :
 - Findings Gitleaks (règle, fichier, décision, justification) :
 
