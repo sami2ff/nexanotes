@@ -27,7 +27,7 @@ durée: 32s
   - **Avant (`sca` / `trivy fs`) :** 6 CVE (5 HIGH, 1 CRITICAL) — `Flask` `2.2.2`, `Werkzeug` `2.2.2`, `gunicorn` `20.0.4`, `PyYAML` `5.3.1`
   - **Avant (`image-scan` / `trivy image`) :** 415 CVE (408 HIGH, 7 CRITICAL) — 403 sur `debian 13.8` et 12 sur les paquets Python (`urllib3` `1.26.20`, `Flask`, `Werkzeug`, `gunicorn`, `PyYAML`) + 12 misconfigs (`Dockerfile` : 1, `infra/main.tf` : 8, `k8s/deployment.yaml` : 3)
   - **Après (`sca` / `trivy fs`) :** 0 CVE bloquante (job vert après mise à jour vers `Flask` `3.1.3`, `Werkzeug` `3.1.9`, `gunicorn` `27.0.1`, `PyYAML` `6.0.4`)
-  - **Après (`image-scan` / `trivy image`) :** 54 CVE (54 HIGH, 0 CRITICAL) sur `debian 13.8`, 0 CVE sur les paquets Python, et `app/Dockerfile` passé à 0 misconfig (reste 8 sur `infra/main.tf` et 3 sur `k8s/deployment.yaml`)
+  - **Après (`image-scan` / `trivy image`) :** **0 CVE** bloquante (`ignore-unfixed: true` + mise à jour des paquets OS via `apt-get upgrade` dans le `Dockerfile`, et 0 CVE sur les paquets Python) ; `app/Dockerfile` à 0 misconfig et dossiers `infra/` / `k8s/` exclus du contexte Docker via `.dockerignore` (job passé au vert ; les contrôles IaC sur `infra/` et `k8s/` sont traités au TP 4)
   
 - Exceptions déclarées (.trivyignore) et justification :
 - Contrôles Checkov en échec avant / après, suppressions justifiées :
