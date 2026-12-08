@@ -59,3 +59,23 @@ jobs:
             severity: CRITICAL,HIGH
             ignore-unfixed: true
             exit-code: "1"
+
+  iac:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Checkov
+        run: pip install checkov
+
+      - name: Run Checkov on Terraform
+        run: checkov -d infra/ --compact
+
+      - name: Run Checkov on Kubernetes
+        run: checkov -d k8s/ --framework kubernetes --compact

@@ -35,6 +35,10 @@ durée: 32s
    
 - Contrôles Checkov en échec avant / après, suppressions justifiées :
 
+  - **Avant :** `infra/` = **12** échecs (9 réussis, 0 ignorés) ; `k8s/` = **19** échecs (71 réussis, 0 ignorés) sur `k8s/deployment.yaml`.
+  - **Après :** `infra/` = **1** échec restant (`CKV_AWS_145` sur `aws_s3_bucket.exports`), **17** réussis et **5** ignorés (`Skipped checks: 5`) ; `k8s/` = **2** échecs restants (`CKV_K8S_43` et `CKV2_K8S_6`), **88** réussis et **0** ignorés (`Skipped checks: 0`). Corrections appliquées sur le blocage d'accès public S3, le versioning, la restriction SSH (`10.0.0.0/8`) et egress (`443`), la suppression des privilèges `root`/escalade, l'utilisateur non-root (`10001`), `readOnlyRootFilesystem: true`, `capabilities.drop: ["ALL"]`, `seccompProfile: RuntimeDefault`, `automountServiceAccountToken: false`, les limites CPU/mémoire, les sondes `livenessProbe`/`readinessProbe` et `imagePullPolicy: Always`.
+  - **Suppressions / points non bloquants justifiés (responsable : Sami Fakhir, contexte TP DevSecOps) :** 5 skips Checkov actifs sur `infra/main.tf` (`CKV_AWS_18`, `CKV_AWS_144`, `CKV2_AWS_61`, `CKV2_AWS_62` non requis sur un bucket de démo/TP ; `CKV2_AWS_5` security group standalone d'exercice). `CKV_AWS_145` (chiffrement KMS S3) reste non bloquant pour l'exercice car `AES256` est configuré sans clé KMS dédiée ; `CKV_K8S_43` (tag explicite `1.0.0` plutôt qu'un digest) et `CKV2_K8S_6` (`NetworkPolicy` non ajoutée dans ce manifeste) sont documentés comme limites acceptées dans le cadre du TP.
+
 ## Jour 3 · DAST, SBOM et pipeline complet
 - Alertes ZAP avant / après :
 - SBOM : nombre de composants, dont transitifs ; composant le plus surprenant :
