@@ -18,6 +18,7 @@ resource "aws_s3_bucket" "exports" {
 
   # checkov:skip=CKV_AWS_18:Pas de bucket de logs dédié requis dans le cadre de ce TP
   # checkov:skip=CKV_AWS_144:Réplication inter-régions non requise pour cet exercice
+  # checkov:skip=CKV_AWS_145:Chiffrement AES256 retenu pour éviter une clé KMS dédiée dans le TP
   # checkov:skip=CKV2_AWS_61:Politique de cycle de vie non requise pour cet exercice
   # checkov:skip=CKV2_AWS_62:Notifications d'événements non requises pour cet exercice
 }
@@ -46,7 +47,6 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "exports" {
     apply_server_side_encryption_by_default {
       sse_algorithm = "AES256"
     }
-    # checkov:skip=CKV_AWS_145:Chiffrement AES256 retenu pour éviter une clé KMS dédiée dans le TP
   }
 }
 
