@@ -7,7 +7,8 @@ FROM python:3.12-slim AS runtime
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
 WORKDIR /app
-RUN groupadd -g 10001 appgroup && useradd -u 10001 -g 10001 -m -s /usr/sbin/nologin appuser
+RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/* && \
+    groupadd -g 10001 appgroup && useradd -u 10001 -g 10001 -m -s /usr/sbin/nologin appuser
 COPY --from=builder /install /usr/local
 COPY --chown=10001:10001 . .
 USER 10001:10001
