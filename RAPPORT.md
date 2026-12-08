@@ -29,7 +29,10 @@ durée: 32s
   - **Après (`sca` / `trivy fs`) :** 0 CVE bloquante (job vert après mise à jour vers `Flask` `3.1.3`, `Werkzeug` `3.1.9`, `gunicorn` `27.0.1`, `PyYAML` `6.0.4`)
   - **Après (`image-scan` / `trivy image`) :** **0 CVE** bloquante (`ignore-unfixed: true` + mise à jour des paquets OS via `apt-get upgrade` dans le `Dockerfile`, et 0 CVE sur les paquets Python) ; `app/Dockerfile` à 0 misconfig et dossiers `infra/` / `k8s/` exclus du contexte Docker via `.dockerignore` (job passé au vert ; les contrôles IaC sur `infra/` et `k8s/` sont traités au TP 4)
   
-- Exceptions déclarées (.trivyignore) et justification :
+- Exceptions déclarées (.trivyignore) et justification : 
+
+   Aucune exception active dans `.trivyignore` (seule une ligne commentée de modèle/référence sur `CVE-2024-34069` — ticket `SEC-101`, `exp: 2027-01-31` — est présente, sans effet bloquant/contournement ; toutes les CVE bloquantes corrigibles ont été résolues par mise à jour des paquets).
+   
 - Contrôles Checkov en échec avant / après, suppressions justifiées :
 
 ## Jour 3 · DAST, SBOM et pipeline complet
