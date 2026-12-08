@@ -1,0 +1,9 @@
+.git
+.venv
+__pycache__
+*.pyc
+tests/
+*.db
+.env
+infra/
+k8s/
