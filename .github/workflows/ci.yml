@@ -127,7 +127,7 @@ jobs:
       - name: Build and start NexaNotes
         run: |
           docker build -t nexanotes .
-          docker run -d --name nexanotes -p 5000:5000 nexanotes
+          docker run -d --name nexanotes -p 5000:5000 -e DATABASE=/tmp/nexanotes.db nexanotes
           for i in $(seq 1 30); do
             if curl -fsS http://localhost:5000/ > /dev/null || curl -fsS http://localhost:5000/health > /dev/null; then
               echo "NexaNotes is up!"
