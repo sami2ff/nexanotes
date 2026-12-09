@@ -19,9 +19,13 @@ durée: 32s
     - `terraform.lang.security.s3-public-read-bucket.s3-public-read-bucket` — `infra/main.tf:22` : manifeste Terraform d'exemple/TP sans exposition réelle en production.
     - `yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag` — `.github/workflows/ci.yml:17,20` : usage des tags officiels `@v4` et `@v5` des actions GitHub standard dans le workflow du TP.
 
+    ![Preuve SAST Semgrep](docs/Capture%20d'%C3%A9cran%202026-12-09%20113348.png)
+
 - Findings Gitleaks (règle, fichier, décision, justification) :
 
    - `generic-api-key` — `app/config.py:8` : **Corrigé / Ignoré dans l'historique** — clé `PAPERVAULT_API_KEY` lue via `os.getenv("PAPERVAULT_API_KEY", "")`, considérée comme révoquée et ajoutée à `.gitleaksignore` avec commentaire.
+
+   ![Preuve Secrets Gitleaks](docs/Capture%20d'%C3%A9cran%202026-12-09%20113501.png)
   
 ## Jour 2 · Dépendances, image et IaC
 - Nombre de CVE HIGH/CRITICAL avant / après (trivy fs, trivy image) :
