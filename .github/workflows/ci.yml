@@ -116,6 +116,7 @@ jobs:
             git /repo --redact -v
 
   dast:
+    needs: image-scan
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -128,13 +129,19 @@ jobs:
           docker build -t nexanotes .
           docker run -d --name nexanotes -p 5000:5000 nexanotes
           for i in $(seq 1 30); do
-            curl -fsS http://localhost:5000/health && break
+            if curl -fsS http://localhost:5000/ > /dev/null || curl -fsS http://localhost:5000/health > /dev/null; then
+              echo "NexaNotes is up!"
+              exit 0
+            fi
             sleep 1
           done
+          echo "NexaNotes failed to start. Container logs:"
+          docker logs nexanotes
+          exit 1
 
       - name: Run OWASP ZAP baseline scan (observation)
         run: |
-          docker run --rm --network host \
+          docker run --rm --user root --network host \
             -v "$PWD:/zap/wrk:rw" \
             ghcr.io/zaproxy/zaproxy:stable \
             zap-baseline.py -t http://localhost:5000 -r zap-report.html -I
@@ -144,4 +151,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: zap-report-observation
-          path: zap-report.html          
+          path: zap-report.html      
