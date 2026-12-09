@@ -66,19 +66,19 @@ durée: 32s
 
   1. **Capture 1 — Rapport d'observation initial (`zap-baseline.py`)**
 
-    ![Capture 1 TP5](docs/capture1.png)
+    ![Capture 1 TP5](docs/capture%201%20TP5.png)
    
    - Résumé des alertes : **0 High**, **1 Medium** (`Content Security Policy (CSP) Header Not Set`, 3 instances), **1 Low** (`Permissions Policy Header Not Set`, 3 instances), **1 Informational** (`Storable and Cacheable Content`, 3 instances), **0 False Positives**.
 
   2. **Capture 2 — Passage en mode bloquant en échec (`rules.tsv`)**
 
-    ![Capture 2 TP5](docs/capture2.png)
+    ![Capture 2 TP5](docs/capture%202%20TP5%20en%20rouge.png)
 
    - Le job `dast` échoue (`exit code 3`) car `/zap/wrk/rules.tsv` ne contient que 2 colonnes (`10038	FAIL`) au lieu de 3 colonnes séparées par des tabulations.
 
   3. **Capture 3 — Correction appliquée et job `dast` au vert**
 
-    ![Capture 3 TP5](docs/capture3.png)
+    ![Capture 3 TP5](docs/Capture%203%20TP5.png)
 
    - Après correction du format de `rules.tsv` (3 colonnes tabulées), ajout des en-têtes de sécurité dans `app/__init__.py` (`@app.after_request`) avec test `pytest`, ajustement de la commande ZAP (`-I`) et fusion de la PR `#15` (`feat/tp5-dast-blocking` → `main`), le job `dast` est `succeeded` (au vert) au côté des autres jobs du workflow CI.
 
