@@ -65,15 +65,21 @@ durée: 32s
   - **Après :** `rules.tsv` corrigé en 3 colonnes séparées par des tabulations (`ID\tFAIL\tDescription`), ajout des en-têtes de sécurité (`Content-Security-Policy`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Permissions-Policy`) via `@app.after_request` dans `app/__init__.py`, vérification par test unitaire `pytest` (`tests/test_security_headers.py`), option `-I` sur `zap-baseline.py` pour ne faire échouer le job que sur les `FAIL`, validation via la PR `#15` (`feat/tp5-dast-blocking` -> `main`) et job `dast` repassé au vert (`PASS` sur `10038`, `10020`, `10021`, `FAIL-NEW: 0`).
 
   1. **Capture 1 — Rapport d'observation initial (`zap-baseline.py`)**
-   ![Capture 1 TP5](docs/capture-1-tp5.png)
+
+    ![Capture 1 TP5](docs/capture1.png)
+   
    - Résumé des alertes : **0 High**, **1 Medium** (`Content Security Policy (CSP) Header Not Set`, 3 instances), **1 Low** (`Permissions Policy Header Not Set`, 3 instances), **1 Informational** (`Storable and Cacheable Content`, 3 instances), **0 False Positives**.
 
   2. **Capture 2 — Passage en mode bloquant en échec (`rules.tsv`)**
-   ![Capture 2 TP5 en rouge](docs/capture-2-tp5-rouge.png)
+
+    ![Capture 2 TP5](docs/capture2.png)
+
    - Le job `dast` échoue (`exit code 3`) car `/zap/wrk/rules.tsv` ne contient que 2 colonnes (`10038	FAIL`) au lieu de 3 colonnes séparées par des tabulations.
 
   3. **Capture 3 — Correction appliquée et job `dast` au vert**
-   ![Capture 3 TP5](docs/capture-3-tp5-vert.png)
+
+    ![Capture 3 TP5](docs/capture3.png)
+
    - Après correction du format de `rules.tsv` (3 colonnes tabulées), ajout des en-têtes de sécurité dans `app/__init__.py` (`@app.after_request`) avec test `pytest`, ajustement de la commande ZAP (`-I`) et fusion de la PR `#15` (`feat/tp5-dast-blocking` → `main`), le job `dast` est `succeeded` (au vert) au côté des autres jobs du workflow CI.
 
 - SBOM : nombre de composants, dont transitifs ; composant le plus surprenant :
