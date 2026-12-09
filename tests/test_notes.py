@@ -31,3 +31,11 @@ def test_import_yaml(client):
     assert r.status_code == 201
     assert r.get_json() == {"imported": 2}
     assert len(client.get("/notes").get_json()) == 2
+
+def test_search_sqli_payload_does_not_dump_all_notes(client):
+    client.post("/notes", json={"title": "Note Alpha", "body": "Premier"})
+    client.post("/notes", json={"title": "Note Beta", "body": "Deuxième"})
+
+    res = client.get("/notes/search", query_string={"q": "x' OR '1'='1"})
+    assert res.status_code == 200
+    assert res.get_json() == []
